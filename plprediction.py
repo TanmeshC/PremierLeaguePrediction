@@ -252,7 +252,7 @@ if compare["XGB_Pts"].isna().any():
 compare["PredictedPos"] = compare["PredictedPos"].astype(int)
 compare["XGB_PredPos"] = compare["XGB_PredPos"].astype(int)
 compare["Difference"] = (compare["PredictedPos"] - compare["XGB_PredPos"]).abs()
-compare["Risk Flag"] = compare["Difference"].apply(lambda x: "⚠️ At risk" if x >= 3 else "✅ Stable")
+compare["Risk Flag"] = compare["Difference"].apply(lambda x: " At risk" if x >= 3 else " Stable")
 
 
 final_out = compare[["Team","PredictedPos","Predicted_Pts_25_26","XGB_Pts","XGB_PredPos","Difference","Risk Flag"]].copy()
@@ -260,7 +260,7 @@ final_out = final_out.sort_values("PredictedPos").reset_index(drop=True)
 
 
 final_out.to_excel("xgboost_comparison_25_26.xlsx", index=False)
-print("✅ Saved comparison to xgboost_comparison_25_26.xlsx")
+print(" Saved comparison to xgboost_comparison_25_26.xlsx")
 
 
 
@@ -282,4 +282,5 @@ plt.xlabel("Points")
 plt.title("Points: Your Prediction vs XGBoost")
 plt.legend()
 plt.tight_layout()
+
 plt.show()
